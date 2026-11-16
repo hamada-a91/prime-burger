@@ -123,3 +123,5 @@ Absender-Domain mit SPF/DKIM beim Mail-Provider einrichten, sonst landen Gast-Ma
 
 
 change-password: docker compose -f docker-compose.prod.yml exec -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp api php artisan tinker --execute='App\Models\User::where("email","admin@example.com")->update(["email" => "Kontakt@prime-burger.de"]); echo "ok", PHP_EOL;'
+
+ docker compose -f docker-compose.prod.yml exec -e HOME=/tmp -e XDG_CONFIG_HOME=/tmp api php artisan tinker --execute='App\Models\User::where("email","Kontakt@prime-burger.de")->update(["password" => Illuminate\Support\Facades\Hash::make("Fadoua.prime-burger")]); echo "ok", PHP_EOL;'

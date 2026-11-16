@@ -34,10 +34,10 @@ export function About() {
                     <Reveal variant="fade-right">
                         <div className="group overflow-hidden rounded-lg">
                             <img
-                                src="/assets/table-of-food.webp"
+                                src="/assets/about-burger.webp"
                                 alt=""
-                                width={1200}
-                                height={1500}
+                                width={900}
+                                height={1125}
                                 loading="lazy"
                                 className="aspect-[4/5] w-full rounded-lg object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                             />
