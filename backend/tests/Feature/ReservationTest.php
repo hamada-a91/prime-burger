@@ -59,6 +59,22 @@ class ReservationTest extends TestCase
         Mail::assertNothingOutgoing();
     }
 
+    public function test_guest_count_accepts_large_groups_up_to_50(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/reservations', $this->payload(['guests' => 50]))->assertCreated();
+        $this->assertDatabaseHas('reservations', ['guests' => 50]);
+
+        $this->postJson('/api/reservations', $this->payload(['guests' => 51]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['guests']);
+
+        $this->postJson('/api/reservations', $this->payload(['guests' => 0]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['guests']);
+    }
+
     public function test_honeypot_submission_is_silently_ignored(): void
     {
         Mail::fake();

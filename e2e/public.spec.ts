@@ -43,7 +43,7 @@ test.describe('Öffentliche Seiten', () => {
         await page.getByLabel('Ihr Name').fill('Playwright Gast');
         await page.getByLabel('E-Mail').fill('playwright@example.com');
         await page.getByLabel('Telefon').fill('0341 123456');
-        await page.getByLabel('Anzahl Gäste').selectOption('3');
+        await page.getByLabel('Anzahl Gäste').fill('3');
         await page.getByLabel('Datum').fill(tomorrow);
         await page.getByLabel('Uhrzeit').selectOption('19:00');
         await page.getByRole('button', { name: 'Anfrage senden' }).click();

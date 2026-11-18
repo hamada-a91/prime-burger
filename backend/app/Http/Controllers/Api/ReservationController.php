@@ -20,7 +20,7 @@ class ReservationController extends Controller
             'name' => 'required|string|max:120',
             'email' => 'required|email|max:190',
             'phone' => 'required|string|max:50',
-            'guests' => 'required|integer|min:1|max:20',
+            'guests' => 'required|integer|min:1|max:50',
             'date' => 'required|date_format:Y-m-d|after_or_equal:today',
             'time' => ['required', Rule::in(Reservation::TIME_SLOTS)],
             'notes' => 'nullable|string|max:1000',

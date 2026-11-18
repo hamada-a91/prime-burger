@@ -47,7 +47,7 @@ Bilder mit `url`, `thumb_url`, `caption`, `category`, `is_featured`, `featured_t
 { "name": "Lena Hartmann", "email": "lena@example.com", "phone": "0341 123456", "guests": 4, "date": "2026-09-20", "time": "19:00", "notes": "Fensterplatz" }
 ```
 
-Antwort `201 { "success": true, "message": "…" }`. Validierungsfehler `422 { "message", "errors": { "date": ["…"] } }`. Uhrzeit muss einer der Slots 11:30 bis 13:30 / 17:00 bis 21:00 (halbstündlich) sein. Rate-Limit 3 Anfragen/Minute. Feld `website` ist ein Honeypot und muss leer bleiben.
+Antwort `201 { "success": true, "message": "…" }`. Validierungsfehler `422 { "message", "errors": { "date": ["…"] } }`. `guests` ist eine freie Zahl von 1 bis 50. Uhrzeit muss einer der Slots 11:30 bis 13:30 / 17:00 bis 21:00 (halbstündlich) sein. Rate-Limit 3 Anfragen/Minute. Feld `website` ist ein Honeypot und muss leer bleiben.
 
 ### `POST /login`
 

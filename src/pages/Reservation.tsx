@@ -17,6 +17,7 @@ import { Reveal } from '@/components/site/Reveal';
 import { CardSpotlight } from '@/components/site/CardSpotlight';
 import { cn } from '@/lib/utils';
 
+const MAX_GUESTS = 50;
 const TIME_SLOTS = ['11:30', '12:00', '12:30', '13:00', '13:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'];
 
 function todayIso(): string {
@@ -29,7 +30,7 @@ function buildSchema(t: Translate) {
         name: z.string().trim().min(2, t('reservation.errors.name')).max(120, t('reservation.errors.name')),
         email: z.string().email(t('reservation.errors.email')),
         phone: z.string().trim().min(5, t('reservation.errors.phone')).max(50, t('reservation.errors.phone')),
-        guests: z.number(t('reservation.errors.guests')).int().min(1, t('reservation.errors.guests')).max(20, t('reservation.errors.guests')),
+        guests: z.number(t('reservation.errors.guests')).int(t('reservation.errors.guests')).min(1, t('reservation.errors.guests')).max(MAX_GUESTS, t('reservation.errors.guests')),
         date: z.string().refine((v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= todayIso(), t('reservation.errors.date')),
         time: z.string().refine((v) => TIME_SLOTS.includes(v), t('reservation.errors.time')),
         notes: z.string().max(1000, t('reservation.errors.notes')).optional(),
@@ -60,6 +61,7 @@ export function Reservation() {
         resolver: zodResolver(schema),
         mode: 'onBlur',
         reValidateMode: 'onChange',
+        defaultValues: { guests: 2 },
     });
 
     const errorList = Object.entries(errors).filter(([key]) => key !== 'website');
@@ -128,7 +130,7 @@ export function Reservation() {
                                 </div>
                             )}
 
-                            <div className="grid gap-5 sm:grid-cols-2">
+                            <div className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
                                 <Field id="field-name" label={t('reservation.form.name')} error={errors.name?.message}>
                                     <Input id="field-name" autoComplete="name" aria-invalid={!!errors.name} className={fieldClass} {...register('name')} />
                                 </Field>
@@ -139,12 +141,17 @@ export function Reservation() {
                                     <Input id="field-phone" type="tel" autoComplete="tel" inputMode="tel" aria-invalid={!!errors.phone} className={fieldClass} {...register('phone')} />
                                 </Field>
                                 <Field id="field-guests" label={t('reservation.form.guests')} error={errors.guests?.message}>
-                                    <select id="field-guests" aria-invalid={!!errors.guests} className={cn(fieldClass, 'w-full border appearance-none')} {...register('guests', { valueAsNumber: true })}>
-                                        {[1, 2, 3, 4, 5].map((n) => (
-                                            <option key={n} value={n}>{n === 1 ? t('reservation.form.guest', { n }) : t('reservation.form.guestsPlural', { n })}</option>
-                                        ))}
-                                        <option value={6}>{t('reservation.form.guestsMax')}</option>
-                                    </select>
+                                    <Input
+                                        id="field-guests"
+                                        type="number"
+                                        inputMode="numeric"
+                                        min={1}
+                                        max={MAX_GUESTS}
+                                        step={1}
+                                        aria-invalid={!!errors.guests}
+                                        className={cn(fieldClass, 'tabular')}
+                                        {...register('guests', { valueAsNumber: true })}
+                                    />
                                 </Field>
                                 <Field id="field-date" label={t('reservation.form.date')} error={errors.date?.message}>
                                     <Input id="field-date" type="date" min={todayIso()} aria-invalid={!!errors.date} className={cn(fieldClass, 'appearance-none')} {...register('date')} />
@@ -242,11 +249,15 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
                 {hint && <span className="ml-1.5 font-normal text-muted-foreground">({hint})</span>}
             </Label>
             {children}
-            {error && (
-                <p id={`${id}-error`} className="text-sm text-destructive" role="alert">
-                    {error}
-                </p>
-            )}
+            {/* Platz für die Fehlerzeile immer reservieren: erscheint der Fehler beim Verlassen des Feldes
+                (blur), darf sich das Layout nicht verschieben, sonst trifft der Klick auf "Senden" ins Leere. */}
+            <div className="min-h-5">
+                {error && (
+                    <p id={`${id}-error`} className="text-sm leading-5 text-destructive" role="alert">
+                        {error}
+                    </p>
+                )}
+            </div>
         </div>
     );
 }
