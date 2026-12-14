@@ -60,7 +60,7 @@ Ausführliche Anleitungen liegen in [docs/](docs/README.md): Setup und Fehlerbeh
 
 ## Inhalte pflegen
 
-Alles außer Impressum/Datenschutz wird im Admin gepflegt. Rechtstexte und Firmendaten liegen in `src/config/website.config.ts` (Platzhalter in eckigen Klammern vor dem Livegang ersetzen). UI-Texte in `src/i18n/de.ts` und `src/i18n/en.ts`, Design-Regeln in `design-system/prime-burger/MASTER.md`.
+Alles außer Impressum/Datenschutz wird im Admin gepflegt. Rechtstexte und Firmendaten liegen in `src/config/website.config.ts`. UI-Texte in `src/i18n/de.ts` und `src/i18n/en.ts`, Design-Regeln in `design-system/prime-burger/MASTER.md`.
 
 Die Originalfotos, das Logo und die Texte der alten Website liegen in `material/`.
 

@@ -8,15 +8,14 @@ const contact = {
     city: 'Leipzig',
 };
 
-// Platzhalter in eckigen Klammern bitte vor dem Livegang ersetzen.
+// Angaben für Impressum und Datenschutz (Einzelunternehmen, kein Handelsregistereintrag).
 const legal = {
     owner: 'Prime Burger Leipzig',
-    legalForm: '[Rechtsform, z. B. GmbH oder Einzelunternehmen]',
-    representative: '[Name der vertretungsberechtigten Person]',
-    registerNumber: '[HRB-Nummer, falls vorhanden]',
-    registerCourt: '[Registergericht, z. B. Amtsgericht Leipzig]',
-    vatId: '[USt-IdNr.]',
-    lastUpdated: '2026-09-01',
+    legalForm: 'Einzelunternehmen',
+    holder: 'Fadoua Amhaouach',
+    representative: 'Fadoua Amhaouach',
+    vatId: 'DE 344976249',
+    lastUpdated: '2026-12-14',
 };
 
 export const websiteConfig: WebsiteConfig = {
@@ -35,15 +34,15 @@ export const websiteConfig: WebsiteConfig = {
             de: [
                 {
                     heading: 'Angaben gemäß § 5 DDG',
-                    content: `<p>${legal.owner}<br>${legal.legalForm}<br>${contact.street}<br>${contact.zip} ${contact.city}</p><p>Vertreten durch: ${legal.representative}</p>`,
+                    content: `<p>${legal.owner}<br>${legal.legalForm} ${legal.holder}<br>${contact.street}<br>${contact.zip} ${contact.city}</p><p>Vertreten durch: ${legal.representative}</p>`,
                 },
                 {
                     heading: 'Kontakt',
                     content: `<p>Telefon: ${contact.phone}<br>E-Mail: ${contact.email}</p>`,
                 },
                 {
-                    heading: 'Registereintrag und Umsatzsteuer',
-                    content: `<p>Registergericht: ${legal.registerCourt}<br>Registernummer: ${legal.registerNumber}<br>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${legal.vatId}</p>`,
+                    heading: 'Umsatzsteuer',
+                    content: `<p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${legal.vatId}</p>`,
                 },
                 {
                     heading: 'Verbraucherstreitbeilegung',
@@ -57,15 +56,15 @@ export const websiteConfig: WebsiteConfig = {
             en: [
                 {
                     heading: 'Information pursuant to § 5 DDG',
-                    content: `<p>${legal.owner}<br>${legal.legalForm}<br>${contact.street}<br>${contact.zip} ${contact.city}, Germany</p><p>Represented by: ${legal.representative}</p>`,
+                    content: `<p>${legal.owner}<br>Sole proprietorship of ${legal.holder}<br>${contact.street}<br>${contact.zip} ${contact.city}, Germany</p><p>Represented by: ${legal.representative}</p>`,
                 },
                 {
                     heading: 'Contact',
                     content: `<p>Phone: ${contact.phone}<br>Email: ${contact.email}</p>`,
                 },
                 {
-                    heading: 'Register entry and VAT',
-                    content: `<p>Register court: ${legal.registerCourt}<br>Register number: ${legal.registerNumber}<br>VAT ID pursuant to § 27a UStG: ${legal.vatId}</p>`,
+                    heading: 'VAT',
+                    content: `<p>VAT identification number pursuant to § 27a UStG: ${legal.vatId}</p>`,
                 },
                 {
                     heading: 'Consumer dispute resolution',
@@ -81,7 +80,7 @@ export const websiteConfig: WebsiteConfig = {
             de: [
                 {
                     heading: '1. Verantwortlicher',
-                    content: `<p>${legal.owner}, ${contact.street}, ${contact.zip} ${contact.city}<br>E-Mail: ${contact.email}, Telefon: ${contact.phone}</p>`,
+                    content: `<p>${legal.holder} (${legal.legalForm}), ${legal.owner}<br>${contact.street}, ${contact.zip} ${contact.city}<br>E-Mail: ${contact.email}, Telefon: ${contact.phone}</p>`,
                 },
                 {
                     heading: '2. Hosting und Server-Logfiles',
@@ -107,7 +106,7 @@ export const websiteConfig: WebsiteConfig = {
             en: [
                 {
                     heading: '1. Controller',
-                    content: `<p>${legal.owner}, ${contact.street}, ${contact.zip} ${contact.city}, Germany<br>Email: ${contact.email}, Phone: ${contact.phone}</p>`,
+                    content: `<p>${legal.holder} (sole proprietorship), ${legal.owner}<br>${contact.street}, ${contact.zip} ${contact.city}, Germany<br>Email: ${contact.email}, Phone: ${contact.phone}</p>`,
                 },
                 {
                     heading: '2. Hosting and server logs',

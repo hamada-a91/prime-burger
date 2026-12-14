@@ -21,11 +21,12 @@ export interface WebsiteConfig {
         themeColor: string;
     };
     legal: {
+        /** Name des Betriebs, z. B. "Prime Burger Leipzig". */
         owner: string;
         legalForm: string;
+        /** Inhaberin bzw. Inhaber (Einzelunternehmen). */
+        holder: string;
         representative: string;
-        registerNumber: string;
-        registerCourt: string;
         vatId: string;
         lastUpdated: string;
         imprint: Record<'de' | 'en', LegalSection[]>;

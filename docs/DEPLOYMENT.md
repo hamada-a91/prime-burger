@@ -114,7 +114,7 @@ Absender-Domain mit SPF/DKIM beim Mail-Provider einrichten, sonst landen Gast-Ma
 
 ## Checkliste vor dem Livegang
 
-- [ ] Impressum-Platzhalter in `src/config/website.config.ts` ersetzt (Rechtsform, Vertreter, Register, USt-ID)
+- [x] Impressum in `src/config/website.config.ts` gepflegt (Einzelunternehmen, Vertreter, USt-IdNr.; kein Registereintrag)
 - [ ] `site.url` in `website.config.ts` = echte Domain (Sitemap, hreflang, OG-URLs)
 - [ ] Lieferplattform-Links im Admin auf die echten Restaurant-Seiten gesetzt
 - [ ] Social-Links im Admin eingetragen
